@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "./language-provider";
 
 export type ToothStatus = "healthy" | "decay" | "filled" | "missing" | "crown" | "root_canal";
 
@@ -51,6 +52,8 @@ export interface OdontogramProps {
 }
 
 export function Odontogram({ teethStatus = {}, onToothClick }: OdontogramProps) {
+  const { t } = useLanguage();
+
   const renderArch = (range: number[], reverse = false) => {
     const teeth = reverse ? [...range].reverse() : range;
     return (
@@ -76,7 +79,7 @@ export function Odontogram({ teethStatus = {}, onToothClick }: OdontogramProps) 
   return (
     <div className="flex flex-col gap-8 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800">
       <div className="text-center space-y-4">
-        <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Upper Arch</h3>
+        <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{t('odontogram.upperArch')}</h3>
         <div className="flex justify-center gap-8 border-b border-zinc-100 pb-8 dark:border-zinc-800">
           {renderArch(upperRight)}
           {renderArch(upperLeft)}
@@ -88,7 +91,7 @@ export function Odontogram({ teethStatus = {}, onToothClick }: OdontogramProps) 
           {renderArch(lowerRight, true)}
           {renderArch(lowerLeft, true)}
         </div>
-        <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Lower Arch</h3>
+        <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{t('odontogram.lowerArch')}</h3>
       </div>
       
       <div className="flex justify-center gap-6 mt-4">
@@ -96,7 +99,7 @@ export function Odontogram({ teethStatus = {}, onToothClick }: OdontogramProps) 
            status !== 'missing' && (
             <div key={status} className="flex items-center gap-2">
                 <div className={`w-4 h-4 rounded-full border ${(colorClass || "").split(' ')[0]?.replace('fill-', 'bg-').replace('stroke-', 'border-') ?? 'bg-gray-200'}`}></div>
-                <span className="text-xs capitalize text-zinc-600 dark:text-zinc-400">{status.replace('_', ' ')}</span>
+                <span className="text-xs capitalize text-zinc-600 dark:text-zinc-400">{t(`odontogram.status.${status}`)}</span>
             </div>
            )
         ))}
