@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Users,
@@ -9,13 +9,23 @@ import {
   Settings,
   FileText,
   Activity,
+  LogOut,
 } from "lucide-react";
 import { clsx } from "clsx";
 import { useLanguage } from "@dental-prodigy/ui/language-provider";
+import { createSupabaseBrowserClient } from "@dental-prodigy/auth";
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { t } = useLanguage();
+  const supabase = createSupabaseBrowserClient();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    router.refresh();
+    router.push("/");
+  };
 
   const navigation = [
     { name: t("sidebar.dashboard"), href: "/dashboard", icon: LayoutDashboard },
@@ -64,16 +74,25 @@ export function Sidebar() {
         </nav>
       </div>
       <div className="border-t p-4 dark:border-zinc-800">
-        <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-full bg-zinc-200 dark:bg-zinc-700" />
-          <div className="flex flex-col">
-            <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-              Dr. Smith
-            </span>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">
-              Admin
-            </span>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="h-8 w-8 rounded-full bg-zinc-200 dark:bg-zinc-700" />
+            <div className="flex flex-col">
+              <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                Dr. Smith
+              </span>
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                Admin
+              </span>
+            </div>
           </div>
+          <button
+            onClick={handleLogout}
+            className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 transition-colors"
+            title="Sign out"
+          >
+            <LogOut className="h-5 w-5" />
+          </button>
         </div>
       </div>
     </div>

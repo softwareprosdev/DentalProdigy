@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, uuid, pgEnum, integer, decimal } from 'drizzle-orm/pg-core';
+import { pgTable, text, timestamp, uuid, pgEnum, integer, decimal, boolean } from 'drizzle-orm/pg-core';
 
 export const roles = pgEnum('roles', ['admin', 'dentist', 'staff', 'patient']);
 // Enums removed to avoid migration casting issues; handled in app logic
@@ -60,6 +60,16 @@ export const treatments = pgTable('treatments', {
     description: text('description'),
     cost: decimal('cost', { precision: 10, scale: 2 }).notNull().default('0'),
     status: text('status').notNull().default('planned'), // planned, in_progress, completed
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const userSettings = pgTable('user_settings', {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }).unique(),
+    theme: text('theme').notNull().default('system'),
+    notifications: boolean('notifications').notNull().default(true),
+    language: text('language').notNull().default('en'),
     createdAt: timestamp('created_at').defaultNow().notNull(),
     updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
