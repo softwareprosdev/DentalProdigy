@@ -150,3 +150,44 @@ export async function getPatientAppointments(patientId: string) {
     .where(eq(appointments.patientId, patientId))
     .orderBy(desc(appointments.appointmentDate));
 }
+
+export async function getAllAppointments() {
+  return await db
+    .select({
+      id: appointments.id,
+      title: sql<string>`concat(${patients.firstName}, ' ', ${patients.lastName}, ' - ', ${appointments.appointmentDate})`,
+      patientId: appointments.patientId,
+      appointmentDate: appointments.appointmentDate,
+    })
+    .from(appointments)
+    .innerJoin(patients, eq(appointments.patientId, patients.id))
+    .orderBy(appointments.appointmentDate);
+}
+
+export async function getAllDentists() {
+  return await db
+    .select({
+      id: users.id,
+      fullName: users.fullName,
+    })
+    .from(users)
+    .where(eq(users.role, 'dentist'))
+    .orderBy(users.fullName);
+}
+
+export async function getAllTreatments(limit = 50) {
+  return await db
+    .select({
+      id: treatments.id,
+      treatmentName: treatments.name,
+      cost: treatments.cost,
+      status: treatments.status,
+      updatedAt: treatments.updatedAt,
+      patientName: sql<string>`concat(${patients.firstName}, ' ', ${patients.lastName})`,
+    })
+    .from(treatments)
+    .innerJoin(appointments, eq(treatments.appointmentId, appointments.id))
+    .innerJoin(patients, eq(appointments.patientId, patients.id))
+    .orderBy(desc(treatments.updatedAt))
+    .limit(limit);
+}

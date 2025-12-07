@@ -9,7 +9,7 @@ import Link from "next/link";
 export const dynamic = 'force-dynamic';
 
 export default async function PatientDashboard() {
-  const cookieStore = await cookies();
+  const cookieStore = cookies; // Pass the function reference
   const supabase = createSupabaseServerComponentClient(cookieStore);
   
   const {

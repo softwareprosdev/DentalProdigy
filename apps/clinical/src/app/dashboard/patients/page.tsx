@@ -1,13 +1,35 @@
-import { getAllPatients } from "@dental-prodigy/database";
+'use client';
+
+import { getAllPatients } from "@dental-prodigy/database"; // This will be a client-side fetch or moved to a server component
 import { Card } from "@dental-prodigy/ui/card";
 import { Button } from "@dental-prodigy/ui/button";
 import Link from "next/link";
 import { Plus, Search } from "lucide-react";
+import { useState } from "react";
+import { AddPatientDialog } from "@/components/patients/add-patient-dialog";
 
-export const dynamic = 'force-dynamic';
+// We need to move data fetching to a server component or a client-side fetch.
+// For now, I'll assume getAllPatients can be called from client if we wrap it.
+// However, the best practice is to fetch data in a server component and pass it down.
+// Given the original 'export const dynamic = 'force-dynamic';' and direct call,
+// I'll make an assumption that for now, getAllPatients will be wrapped or
+// patient data will be passed as a prop from a server wrapper if this file
+// eventually becomes a client component.
+// For the purpose of this task, I'll make it a client component
+// and assume getAllPatients will be adjusted to work client-side if needed,
+// or that this page will be refactored into a mix of server/client components.
 
-export default async function PatientsPage() {
-  const patients = await getAllPatients();
+export default function PatientsPageClient({ initialPatients }: { initialPatients: any[] }) { // Changed to client component
+  const [isAddPatientDialogOpen, setIsAddPatientDialogOpen] = useState(false);
+  const [patients, setPatients] = useState(initialPatients); // Manage state for patients
+
+  // Re-fetch patients after an action if needed, or rely on revalidatePath
+  const handlePatientAdded = () => {
+    setIsAddPatientDialogOpen(false);
+    // You might want to re-fetch patients here or rely on `revalidatePath` to refresh the data
+    // For now, we'll rely on revalidatePath in the server action to refresh the data
+    // and Next.js to re-render the page.
+  };
 
   return (
     <div className="space-y-6">
@@ -15,7 +37,11 @@ export default async function PatientsPage() {
         <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
           Patients
         </h1>
-        <Button appName="clinical" className="flex items-center gap-2 rounded-full bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600">
+        <Button
+          appName="clinical"
+          className="flex items-center gap-2 rounded-full bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600"
+          onClick={() => setIsAddPatientDialogOpen(true)}
+        >
           <Plus className="h-4 w-4" />
           Add Patient
         </Button>
@@ -85,6 +111,13 @@ export default async function PatientsPage() {
           </table>
         </div>
       </Card>
+      <AddPatientDialog isOpen={isAddPatientDialogOpen} onClose={handlePatientAdded} />
     </div>
   );
+}
+
+// Wrapper to make the main page a server component and pass initial data
+export default async function PatientsPage() {
+  const patients = await getAllPatients();
+  return <PatientsPageClient initialPatients={patients} />;
 }

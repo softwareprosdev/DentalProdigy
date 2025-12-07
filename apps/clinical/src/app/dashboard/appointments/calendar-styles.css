@@ -1,0 +1,126 @@
+/* Custom styles for react-big-calendar using Tailwind CSS */
+
+/* General Calendar styling */
+.rbc-calendar {
+  font-family: inherit; /* Use global font */
+  @apply text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-900 rounded-lg shadow-lg;
+  min-height: 500px; /* Ensure calendar has enough height */
+}
+
+/* Toolbar styling */
+.rbc-toolbar {
+  @apply flex justify-between items-center px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800 rounded-t-lg;
+}
+
+.rbc-toolbar button {
+  @apply px-3 py-2 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors duration-200;
+}
+
+.rbc-toolbar button:active,
+.rbc-toolbar button.rbc-active {
+  @apply bg-blue-500 border-blue-500 text-white dark:bg-blue-600 dark:border-blue-600;
+}
+
+.rbc-toolbar span.rbc-btn-group {
+  @apply space-x-2;
+}
+
+.rbc-toolbar .rbc-toolbar-label {
+  @apply text-lg font-semibold text-zinc-900 dark:text-zinc-100;
+}
+
+/* Headers for days/weeks */
+.rbc-header {
+  @apply pt-2 pb-1 border-b border-zinc-200 dark:border-zinc-800 text-center text-sm font-semibold text-zinc-600 dark:text-zinc-300;
+}
+
+/* Event styling */
+.rbc-event {
+  @apply bg-blue-500 text-white rounded-md p-1 text-xs leading-tight;
+  border-color: #3b82f6; /* Tailwind blue-500 */
+}
+
+.rbc-event.rbc-selected {
+  @apply bg-blue-600;
+}
+
+.rbc-event-content {
+  white-space: normal;
+}
+
+/* Current time indicator */
+.rbc-current-time-indicator {
+  @apply bg-red-500; /* Distinct color for current time */
+}
+
+/* Slot selection highlight */
+.rbc-day-slot .rbc-selected-cell {
+  @apply bg-blue-100 dark:bg-blue-900/30;
+}
+
+/* Day, week, month views */
+.rbc-time-view .rbc-allday-cell {
+  @apply border-b border-zinc-200 dark:border-zinc-800;
+}
+
+.rbc-time-header-content {
+  @apply border-x border-zinc-200 dark:border-zinc-800;
+}
+
+.rbc-agenda-view table {
+  @apply w-full border-collapse;
+}
+.rbc-agenda-view th {
+  @apply px-4 py-2 border-b border-zinc-200 dark:border-zinc-800 text-left text-sm font-semibold text-zinc-600 dark:text-zinc-300;
+}
+.rbc-agenda-view td {
+  @apply px-4 py-2 border-b border-zinc-100 dark:border-zinc-800 text-sm text-zinc-800 dark:text-zinc-200;
+}
+
+/* Drag and Drop specific styles */
+.rbc-addons-dnd .rbc-event {
+  cursor: grab;
+}
+
+.rbc-addons-dnd .rbc-event-resizing {
+  cursor: grabbing;
+}
+
+.rbc-dnd-drag-preview {
+  @apply bg-blue-400 opacity-80 rounded-md p-1 text-xs text-white;
+  z-index: 9999; /* Ensure it's on top */
+}
+
+.rbc-addons-dnd .rbc-active-drop-range {
+  @apply bg-blue-200/50 border border-blue-400;
+  opacity: 0.7;
+}
+
+/* Specific styling for background cells in month/week view */
+.rbc-day-bg {
+  @apply border-r border-zinc-100 dark:border-zinc-800;
+}
+.rbc-day-bg:last-child {
+  border-right: none;
+}
+
+.rbc-off-range-bg {
+  @apply bg-zinc-50 dark:bg-zinc-800; /* Style for days outside the current month/week */
+}
+
+.rbc-today {
+  @apply bg-blue-50 dark:bg-blue-900/10; /* Highlight today's date */
+}
+
+.rbc-row-segment .rbc-event-content {
+  @apply text-white;
+}
+
+/* Time column styling */
+.rbc-time-content > div.rbc-time-column {
+  @apply border-r border-zinc-200 dark:border-zinc-800;
+}
+
+.rbc-label {
+  @apply text-zinc-500 dark:text-zinc-400 text-sm;
+}
